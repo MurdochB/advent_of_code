@@ -1,10 +1,6 @@
 package challenge._2026;
 
-import static java.util.Map.Entry.comparingByValue;
-
 import base.Solution;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.function.Function;
@@ -39,7 +35,7 @@ public class D01 extends Solution {
         .limit(3)
         .mapToInt(Entry::getKey)
         .reduce(1, (a, b) -> a * b);
-    System.out.println(value);
+    log.info(value);
   }
 
   public void partTwo() {
@@ -51,7 +47,7 @@ public class D01 extends Solution {
         .limit(3)
         .mapToInt(Entry::getKey)
         .reduce(1, (a, b) -> a * b);
-    System.out.println(value);
+    log.info(value);
   }
 
   private Map<Integer, Integer> buildPartMap() {
