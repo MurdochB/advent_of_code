@@ -1,13 +1,12 @@
 package challenge._2026;
 
 import base.Solution;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -31,41 +30,28 @@ public class D01 extends Solution {
     log.info("# Part 1 #");
     this.lore();
 
-    Map<Integer, Integer> idToCount = new HashMap<>();
-    for (String line : lines) {
-      int i = Integer.parseInt(line);
-      if (idToCount.containsKey(i)) {
-        Integer i1 = idToCount.get(i) + 1;
-        idToCount.put(i, i1);
-      } else {
-       idToCount.put(i, 1);
-      }
-    }
-    List<Entry<Integer, Integer>> list = idToCount.entrySet().stream()
+    Map<Integer, Integer> partMap = buildPartMap();
+
+    List<Entry<Integer, Integer>> list = partMap.entrySet().stream()
         .sorted(Entry.comparingByValue()).toList().reversed();
     int val = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
     System.out.println(val);
-    // ...
   }
 
   public void partTwo() {
     log.info("# Part 2 #");
 
-    Map<Integer, Integer> idToCount = new HashMap<>();
-    for (String line : lines) {
-      int i = Integer.parseInt(line);
-      if (idToCount.containsKey(i)) {
-        Integer i1 = idToCount.get(i) + 1;
-        idToCount.put(i, i1);
-      } else {
-        idToCount.put(i, 1);
-      }
-    }
-    List<Entry<Integer, Integer>> list = idToCount.entrySet().stream()
+    Map<Integer, Integer> partMap = buildPartMap();
+    List<Entry<Integer, Integer>> list = partMap.entrySet().stream()
         .sorted(Entry.comparingByValue()).toList();
     int val = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
     System.out.println(val);
-    // ...
+  }
+
+  private Map<Integer, Integer> buildPartMap() {
+    return lines.stream()
+        .map(Integer::parseInt)
+        .collect(Collectors.toMap(Function.identity(), ignored -> 1, Integer::sum));
   }
 
   public void lore() {
