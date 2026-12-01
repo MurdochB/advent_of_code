@@ -51,6 +51,20 @@ public class D01 extends Solution {
   public void partTwo() {
     log.info("# Part 2 #");
 
+    Map<Integer, Integer> idToCount = new HashMap<>();
+    for (String line : lines) {
+      int i = Integer.parseInt(line);
+      if (idToCount.containsKey(i)) {
+        Integer i1 = idToCount.get(i) + 1;
+        idToCount.put(i, i1);
+      } else {
+        idToCount.put(i, 1);
+      }
+    }
+    List<Entry<Integer, Integer>> list = idToCount.entrySet().stream()
+        .sorted(Entry.comparingByValue()).toList();
+    int val = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
+    System.out.println(val);
     // ...
   }
 
