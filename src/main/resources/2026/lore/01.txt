@@ -1,0 +1,5 @@
+Christmas train;
+We need to fix up the Christmas train, to gather supplies so we can make the presents for Christmas.
+We're searching for the contraptions, gizmos, and apparatuses
+
+Part 1: identify the three most common IDs in the list. Then multiply them all for the solution.
