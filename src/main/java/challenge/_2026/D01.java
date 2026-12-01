@@ -1,5 +1,7 @@
 package challenge._2026;
 
+import static java.util.Map.Entry.comparingByValue;
+
 import base.Solution;
 import java.util.HashMap;
 import java.util.List;
@@ -32,20 +34,24 @@ public class D01 extends Solution {
 
     Map<Integer, Integer> partMap = buildPartMap();
 
-    List<Entry<Integer, Integer>> list = partMap.entrySet().stream()
-        .sorted(Entry.comparingByValue()).toList().reversed();
-    int val = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
-    System.out.println(val);
+    int value = partMap.entrySet().stream()
+        .sorted(Entry.<Integer, Integer>comparingByValue().reversed())
+        .limit(3)
+        .mapToInt(Entry::getKey)
+        .reduce(1, (a, b) -> a * b);
+    System.out.println(value);
   }
 
   public void partTwo() {
     log.info("# Part 2 #");
 
     Map<Integer, Integer> partMap = buildPartMap();
-    List<Entry<Integer, Integer>> list = partMap.entrySet().stream()
-        .sorted(Entry.comparingByValue()).toList();
-    int val = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
-    System.out.println(val);
+    int value = partMap.entrySet().stream()
+        .sorted(Entry.comparingByValue())
+        .limit(3)
+        .mapToInt(Entry::getKey)
+        .reduce(1, (a, b) -> a * b);
+    System.out.println(value);
   }
 
   private Map<Integer, Integer> buildPartMap() {
