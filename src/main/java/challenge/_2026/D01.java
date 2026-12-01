@@ -1,6 +1,13 @@
 package challenge._2026;
 
 import base.Solution;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -24,6 +31,20 @@ public class D01 extends Solution {
     log.info("# Part 1 #");
     this.lore();
 
+    Map<Integer, Integer> idToCount = new HashMap<>();
+    for (String line : lines) {
+      int i = Integer.parseInt(line);
+      if (idToCount.containsKey(i)) {
+        Integer i1 = idToCount.get(i) + 1;
+        idToCount.put(i, i1);
+      } else {
+       idToCount.put(i, 1);
+      }
+    }
+    List<Entry<Integer, Integer>> list = idToCount.entrySet().stream()
+        .sorted(Entry.comparingByValue()).toList().reversed();
+    int val = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
+    System.out.println(val);
     // ...
   }
 
