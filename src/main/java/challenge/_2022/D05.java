@@ -21,7 +21,7 @@ public class D05 extends Solution {
     super(inputFile, loreFile);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     D05 solution = new D05(INPUT_FILE, LORE_FILE);
     solution.run();
   }
@@ -53,9 +53,7 @@ public class D05 extends Solution {
     Map<Integer, List<String>> stacks = buildStackMap();
     List<String> operations = buildOperationsList();
 
-    int opCount = 0;
     for (String op : operations) {
-      opCount++;
       String[] split = op.substring(5).split(" from ");
       String[] splitTwo = split[1].split(" to ");
 
@@ -121,8 +119,8 @@ public class D05 extends Solution {
 
   private String removeLastItem(Map<Integer, List<String>> stacks, int fromIndex) {
     List<String> strings = stacks.get(fromIndex);
-    String s = strings.get(strings.size() - 1);
-    strings.remove(strings.size() - 1);
+    String s = strings.getLast();
+    strings.removeLast();
     return s;
   }
 
@@ -136,8 +134,8 @@ public class D05 extends Solution {
     List<String> strings = stacks.get(fromIndex);
     List<String> removed = new ArrayList<>();
     for (int i = 0; i < count; i++) {
-      removed.add(strings.get(strings.size() - 1));
-      strings.remove(strings.size() - 1);
+      removed.add(strings.getLast());
+      strings.removeLast();
     }
 
     return removed;
@@ -154,7 +152,7 @@ public class D05 extends Solution {
     for (Entry<Integer, List<String>> i : stacks.entrySet()) {
       List<String> strings = i.getValue();
       if (!strings.isEmpty()) {
-        sb.append(strings.get(strings.size() - 1));
+        sb.append(strings.getLast());
       }
     }
     log.info(sb);

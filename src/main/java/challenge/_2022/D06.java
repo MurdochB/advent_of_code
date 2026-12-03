@@ -1,13 +1,8 @@
 package challenge._2022;
 
 import base.Solution;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -23,7 +18,7 @@ public class D06 extends Solution {
     super(inputFile, loreFile);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     D06 solution = new D06(INPUT_FILE, LORE_FILE);
     solution.run();
   }

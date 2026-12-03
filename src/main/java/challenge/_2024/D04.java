@@ -21,7 +21,7 @@ public class D04 extends Solution {
     super(inputFile, loreFile);
   }
 
-  public static void main(String[] args) {
+  static void main() {
     D04 solution = new D04(INPUT_FILE, LORE_FILE);
     solution.run();
   }
