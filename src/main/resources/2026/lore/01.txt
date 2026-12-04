@@ -1,5 +1,15 @@
 Christmas train;
-We need to fix up the Christmas train, to gather supplies so we can make the presents for Christmas.
-We're searching for the contraptions, gizmos, and apparatuses
+This year, we need to use the Christmas train to gather supplies, so the elves can make the presents for Christmas.
 
-Part 1: identify the three most common IDs in the list. Then multiply them all for the solution.
+Day 01:
+We're given a list of all the containers in the warehouse, which are marked with an ID of what it contains.
+We're searching for contraptions, gizmos, and apparatuses for a group of elves.
+One of the elves remembers that they have a lot of contraptions, gizmos, and apparatuses, so we should identify which are the 3 most common IDs in our inventory list.
+
+Part 1:
+Gather all the items into a list, find the top 3, multiple all the values together as evidence.
+
+Part 2:
+Next we need thingamabobs, thingamajigs, and screws. There's so few of these items, we should instead find the 3 least common Ids.
+
+Gather all the items into a list, find the lowest 3, multiply all the values together as evidence.

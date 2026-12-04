@@ -29,7 +29,6 @@ public class D01 extends Solution {
     this.lore();
 
     Map<Integer, Integer> partMap = buildPartMap();
-
     int value = partMap.entrySet().stream()
         .sorted(Entry.<Integer, Integer>comparingByValue().reversed())
         .limit(3)
@@ -51,6 +50,7 @@ public class D01 extends Solution {
   }
 
   private Map<Integer, Integer> buildPartMap() {
+    // Builds a map of each 'part ID' -> occurrences
     return lines.stream()
         .map(Integer::parseInt)
         .collect(Collectors.toMap(Function.identity(), ignored -> 1, Integer::sum));
