@@ -2,7 +2,6 @@ package challenge._2026;
 
 import base.Solution;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -28,6 +27,7 @@ public class D04 extends Solution {
   public void partOne() {
     log.info("# Part 1 #");
     this.lore();
+
     int sum = lines.stream().mapToInt(this::parseBarcode).sum();
     log.info(sum);
   }
@@ -36,6 +36,9 @@ public class D04 extends Solution {
   public void partTwo() {
     log.info("# Part 2 #");
 
+    String join = String.join("", lines);
+//    Integer i = parseBarcode(join);
+//    log.info(i);
     // ...
   }
 
@@ -44,11 +47,15 @@ public class D04 extends Solution {
     if (uniqueCharsInCode.size() <= 1) {
       return 1;
     }
-    List<String> possible = generatePossiblePatterns(uniqueCharsInCode, s.length());
-    for (String string : possible) {
-      if (doesPatternMakeCode(string, s)) {
-        return string.length();
+    int patternSizeToTry = uniqueCharsInCode.size();
+    while (patternSizeToTry <= s.length()) {
+      List<String> possible = generatePossiblePatterns(uniqueCharsInCode, patternSizeToTry);
+      for (String string : possible) {
+        if (doesPatternMakeCode(string, s)) {
+          return string.length();
+        }
       }
+      patternSizeToTry++;
     }
     log.error("oops");
     return -999999;
@@ -60,17 +67,45 @@ public class D04 extends Solution {
     return uniqueChars;
   }
 
-  private List<String> generatePossiblePatterns(Set<String> options, int maxSize) {
+  private List<String> generatePossiblePatterns(Set<String> options, int ofSize) {
     List<String> patterns = new ArrayList<>();
+    if (options.isEmpty() || ofSize < options.size()) {
+      return patterns;
+    }
 
-    return Collections.emptyList();
+    generatePatterns(options.stream().sorted().toList(), ofSize, new HashSet<>(),
+        new StringBuilder(), patterns);
+    return patterns;
+  }
+
+  private void generatePatterns(List<String> options, int ofSize, Set<String> usedOptions,
+      StringBuilder pattern, List<String> patterns) {
+    if (pattern.length() == ofSize) {
+      if (usedOptions.containsAll(options)) {
+        patterns.add(pattern.toString());
+      }
+      return;
+    }
+
+    for (String option : options) {
+      int previousLength = pattern.length();
+      pattern.append(option);
+      boolean newlyUsed = usedOptions.add(option);
+
+      generatePatterns(options, ofSize, usedOptions, pattern, patterns);
+
+      if (newlyUsed) {
+        usedOptions.remove(option);
+      }
+      pattern.setLength(previousLength);
+    }
   }
 
   private boolean doesPatternMakeCode(String pattern, String code) {
     String[] testCode = buildPatternIntoCode(pattern, code);
     String[] split = code.split("");
     for (int i = 0; i < split.length; i++) {
-      if (testCode[i].equals("?")) {
+      if (split[i].equals("?")) {
         continue;
       } else if (split[i].equals(testCode[i])) {
         continue;
