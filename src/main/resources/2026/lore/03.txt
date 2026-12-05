@@ -1,3 +1,17 @@
-Afforestation protocols;
+Day 03 - Afforestation protocols;
+Next we're in a forest, where the local afforestation protocols call for trees in artificial forests to be somewhat evenly spaced. We are given an 2D arrangement of trees, and we need to find how many trees are in a square of any size.
 
 Part 1:
+I made use of my own Coord helper classes, to find all the trees in the input.
+I then looped over each tree, and checked each coord group that would make a square (going east, south & south-east) - expanding until the square is out-of-bounds.
+
+Part 2:
+Now the square can be rotated as well.
+
+To handle the rotated square, I had two for loops(i,j), and stepped from the original tree:
+    `'i' east, then 'j' south.`
+ Then from that point:
+    `'i' south, 'j' west.`
+ Then from that point:
+    `'i' west, 'j' north.`
+ That gives me a rotated square to check. And if any point is out-of-bounds, ignore it.

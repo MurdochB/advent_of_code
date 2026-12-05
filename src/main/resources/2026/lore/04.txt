@@ -1,1 +1,15 @@
-lore 04
+Day 04 - Perilous Pier;
+Next we roll into the top secret North Pole port.
+There's barcodes on shipping containers, in colours, but some of the colours are illegible.
+We need to know what the smallest arrangement of a code to re-create the barcode will be.
+
+Part 1:
+Originally for part 1, I created some methods to test input codes, passing if they created the target barcode.
+Then generating permutations of input codes, with each unique character available.
+This worked, but was much too slow for part 2.
+
+Part 2:
+Oops, it's actually one massive barcode instead of loads of little ones.
+
+I had to re-write my part 1 solution, to instead be a back-checking algorithm.
+For each barcode, we attempt to solve it with a specific length code.
