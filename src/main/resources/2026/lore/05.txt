@@ -1,1 +1,11 @@
-lore 05
+Day 05 - Rhythmic Factory;
+Onwards to a manufacturing facility, where the Elves need help with their fancy microwave. We're given a set of button operation and must determine every distinct number reachable from an initial value of 0 using at most 3 button presses.
+
+Part 1:
+I split up the operations into their different mechanisms, and looped through pressing each button 3 times.
+ Each new value I found I stored in a Set, meaning I could keep track of all values we get to within the 3 presses.
+
+Part 2:
+With the limitation of the fancy microwave not allowing you to have a number larger than 4 digits, the Elves want to know how many numbers are reachable.
+
+I could use my solution from part 1, with some slight changes. I made the presses do nothing if the value grew over 4 digits. and I looped until the Set did not grow.

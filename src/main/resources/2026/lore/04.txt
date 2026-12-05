@@ -1,7 +1,6 @@
 Day 04 - Perilous Pier;
 Next we roll into the top secret North Pole port.
-There's barcodes on shipping containers, in colours, but some of the colours are illegible.
-We need to know what the smallest arrangement of a code to re-create the barcode will be.
+We're given barcodes containing 6 colours, but some of the colours are illegible. We must find the shortest arrangement of a code that would reproduce each barcode. Illegible characters could be any colour.
 
 Part 1:
 Originally for part 1, I created some methods to test input codes, passing if they created the target barcode.

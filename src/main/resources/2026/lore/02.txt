@@ -1,8 +1,8 @@
 Day 02 - Lightning farm;
 Our first stop is a large farm that collects thunder from passing storms.
-There's a robot, that follow a long series of colorful waypoints - the Elves want to know how far the robot's current program will take it.
-The waypoints repeat, e.g.: roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
-And our program will make the robot move to the next instance of a colour.
+The Elves are troubleshooting a robot, that follow a long, repeating series of 6 colorful waypoints.
+We're given a program and must calculate how far the robot will travel, by determining the distance to the next waypoint matching the instruction, accounting for the repeating pattern (roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...).
+The Elves want to know how far the robot's current program will take it.
 
 Part 1:
 I created a short robot path string: `roygbv`, and calculated how far forward you would go for each letter (based on the index).

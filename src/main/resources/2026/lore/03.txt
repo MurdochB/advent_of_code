@@ -6,7 +6,7 @@ I made use of my own Coord helper classes, to find all the trees in the input.
 I then looped over each tree, and checked each coord group that would make a square (going east, south & south-east) - expanding until the square is out-of-bounds.
 
 Part 2:
-Now the square can be rotated as well.
+Now the squares can be rotated as well.
 
 To handle the rotated square, I had two for loops(i,j), and stepped from the original tree:
     `'i' east, then 'j' south.`
