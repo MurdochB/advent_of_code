@@ -63,14 +63,6 @@ public class D02 extends Solution {
     }
     // Each repeat (R -> R) = 6 steps
     // Each transition (R -> V) = 5 steps
-
-    log.info("R: " + (instructionCounts.get("r") - 1));
-    log.info("V: " + (instructionCounts.get("v") - 1));
-//    log.info("B: " + (instructionCounts.get("b") - 1));
-    log.info("G: " + (instructionCounts.get("g") - 1));
-    log.info("Y: " + (instructionCounts.get("y") - 1));
-    log.info("O: " + (instructionCounts.get("o") - 1));
-
     int rs = (instructionCounts.get("r") * 6);
     int vs = ((instructionCounts.get("v") - 1) * 6);
 //    int bs = ((instructionCounts.get("b")-1) * 6);

@@ -1,7 +1,7 @@
-Christmas train;
+Christmas train!
 This year, we need to use the Christmas train to gather supplies, so the elves can make the presents for Christmas.
 
-Day 01:
+Day 01 - Dusty Shed;
 We're given a list of all the containers in the warehouse, which are marked with an ID of what it contains.
 We're searching for contraptions, gizmos, and apparatuses for a group of elves.
 One of the elves remembers that they have a lot of contraptions, gizmos, and apparatuses, so we should identify which are the 3 most common IDs in our inventory list.

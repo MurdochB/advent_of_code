@@ -1,4 +1,16 @@
-Lightning farm;
-We're helping find out where the robots are going
+Day 02 - Lightning farm;
+Our first stop is a large farm that collects thunder from passing storms.
+There's a robot, that follow a long series of colorful waypoints - the Elves want to know how far the robot's current program will take it.
+The waypoints repeat, e.g.: roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
+And our program will make the robot move to the next instance of a colour.
 
 Part 1:
+I created a short robot path string: `roygbv`, and calculated how far forward you would go for each letter (based on the index).
+
+Part 2:
+Next, the elves want to find the maximum they could make the robot step, by only rearranging the input program.
+
+This could be solved by sorting each instruction into reverse `roygbv` order & re-running part 1.
+
+However, I had another idea to create a map, counting each instance of each colour.
+Then we can rely on the fact that each 'longest' step will be 6 steps (minus 1 for the 'transition'), and then to 'transition' to the next letter would be 5 steps. Unfortunately it's possible for one or more of the instructions to be missing, making the maths less nice.
