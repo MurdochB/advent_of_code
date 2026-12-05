@@ -73,32 +73,8 @@ public class D05 extends Solution {
     return input.substring(1, input.length() - 2).split("] \\[");
   }
 
-  private String safePressButton(String op, String in) {
-    String s = pressButton(op, in);
-    if (s.length() > 4) {
-      return in;
-    }
-    return s;
-  }
-
   private String pressButton(String op, String in) {
-    String opSwitch = "blank";
-    if (op.contains("->")) {
-      opSwitch = "convert";
-    }
-    if (op.contains("*")) {
-      opSwitch = "mult";
-    }
-    if (op.contains("/")) {
-      opSwitch = "div";
-    }
-    if (op.contains("oct")) {
-      opSwitch = "oct";
-    }
-    if (op.contains("bksp")) {
-      opSwitch = "bksp";
-    }
-    return switch (opSwitch) {
+    return switch (opType(op)) {
       case "bksp" -> bksp(in);
       case "oct" -> oct(in);
       case "mult" -> mult(op, in);
@@ -107,6 +83,37 @@ public class D05 extends Solution {
       case "blank" -> blank(op, in);
       default -> throw new IllegalStateException("Unexpected value: " + op);
     };
+  }
+
+  private String opType(String op) {
+    String type = "blank";
+    if (op.contains("->")) {
+      type = "convert";
+    }
+    if (op.contains("*")) {
+      type = "mult";
+    }
+    if (op.contains("/")) {
+      type = "div";
+    }
+    if (op.contains("oct")) {
+      type = "oct";
+    }
+    if (op.contains("bksp")) {
+      type = "bksp";
+    }
+    return type;
+  }
+
+  private String bksp(String in) {
+    if (in.length() == 1) {
+      return "0";
+    }
+    return in.substring(0, in.length() - 1);
+  }
+
+  private String oct(String in) {
+    return Integer.toOctalString(Integer.parseInt(in));
   }
 
   private String mult(String op, String in) {
@@ -131,15 +138,12 @@ public class D05 extends Solution {
     return in + op;
   }
 
-  private String bksp(String in) {
-    if (in.length() == 1) {
-      return "0";
+  private String safePressButton(String op, String in) {
+    String s = pressButton(op, in);
+    if (s.length() > 4) {
+      return in;
     }
-    return in.substring(0, in.length() - 1);
-  }
-
-  private String oct(String in) {
-    return Integer.toOctalString(Integer.parseInt(in));
+    return s;
   }
 
   public void lore() {

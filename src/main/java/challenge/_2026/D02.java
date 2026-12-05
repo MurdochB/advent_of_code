@@ -44,9 +44,6 @@ public class D02 extends Solution {
         nextStepsTaken = (next - currIndex);
       }
       steps += nextStepsTaken;
-      log.debug(
-          "Moving to [" + s + "] with steps: [" + nextStepsTaken + "] | running total: [" + steps
-              + "]");
       currIndex = next;
     }
     log.info(steps);
