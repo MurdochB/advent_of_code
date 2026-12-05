@@ -49,11 +49,36 @@ public class D05 extends Solution {
   public void partTwo() {
     log.info("# Part 2 #");
 
-    
+    String[] buttons = parseButtons(wholeLines);
+
+    Set<Integer> seenValues = new HashSet<>();
+    seenValues.add(0);
+
+    int prevSize = 0;
+    while (prevSize != seenValues.size()) {
+      prevSize = seenValues.size();
+      Set<Integer> nextToAdd = new HashSet<>();
+      for (String button : buttons) {
+        for (Integer seenValue : seenValues) {
+          nextToAdd.add(Integer.parseInt(safePressButton(button, String.valueOf(seenValue))));
+        }
+      }
+      seenValues.addAll(nextToAdd);
+    }
+    int sum = seenValues.stream().mapToInt(Integer::intValue).sum();
+    log.info(sum);
   }
 
   private String[] parseButtons(String input) {
     return input.substring(1, input.length() - 2).split("] \\[");
+  }
+
+  private String safePressButton(String op, String in) {
+    String s = pressButton(op, in);
+    if (s.length() > 4) {
+      return in;
+    }
+    return s;
   }
 
   private String pressButton(String op, String in) {
