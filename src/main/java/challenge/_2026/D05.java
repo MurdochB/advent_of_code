@@ -1,9 +1,7 @@
 package challenge._2026;
 
 import base.Solution;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -28,31 +26,37 @@ public class D05 extends Solution {
     log.info("# Part 1 #");
     this.lore();
 
-    String[] split = wholeLines.substring(1, wholeLines.length() - 2).split("] \\[");
+    String[] buttons = parseButtons(wholeLines);
 
     Set<Integer> seenValues = new HashSet<>();
     seenValues.add(0);
 
+    // For each button press
     for (int i = 0; i < 3; i++) {
       Set<Integer> nextToAdd = new HashSet<>();
-      for (String s : split) {
+      for (String button : buttons) {
         for (Integer seenValue : seenValues) {
-          String candidate = pressButton(s, String.valueOf(seenValue));
-          nextToAdd.add(Integer.parseInt(candidate));
+          nextToAdd.add(Integer.parseInt(pressButton(button, String.valueOf(seenValue))));
         }
       }
       seenValues.addAll(nextToAdd);
     }
-    int total = 0;
-    for (Integer seenValue : seenValues) {
-      total += seenValue;
-    }
-    log.info(total);
+    int sum = seenValues.stream().mapToInt(Integer::intValue).sum();
+    log.info(sum);
 
   }
 
+  public void partTwo() {
+    log.info("# Part 2 #");
+
+    
+  }
+
+  private String[] parseButtons(String input) {
+    return input.substring(1, input.length() - 2).split("] \\[");
+  }
+
   private String pressButton(String op, String in) {
-    //[9] [*9] [/2] [1->9] [oct] [bksp]
     String opSwitch = "blank";
     if (op.contains("->")) {
       opSwitch = "convert";
@@ -111,11 +115,6 @@ public class D05 extends Solution {
 
   private String oct(String in) {
     return Integer.toOctalString(Integer.parseInt(in));
-  }
-
-  public void partTwo() {
-    log.info("# Part 2 #");
-
   }
 
   public void lore() {
