@@ -57,6 +57,76 @@ public class D06 extends Solution {
 
     Map<String, Set<String>> wires = buildWireMap(lines);
 
+    Map<String, Set<String>> corners = new HashMap<>();
+    Map<String, Set<String>> borders = new HashMap<>();
+
+    Set<String> onlyBorders = new HashSet<>();
+
+    for (Entry<String, Set<String>> entry : wires.entrySet()) {
+      if (entry.getValue().size() < 3) {
+        corners.put(entry.getKey(), entry.getValue());
+        onlyBorders.add(entry.getKey());
+      } else if (entry.getValue().size() < 4) {
+        borders.put(entry.getKey(), entry.getValue());
+        onlyBorders.add(entry.getKey());
+      }
+    }
+
+    /*
+    4--9--2
+    |  |  |
+    1--6--5
+    |  |  |
+    3--8--7
+     */
+    /*
+        1---2---3---4---5
+        |   |   |   |   |
+        6---7---8---9---10
+        |   |   |   |   |
+        11--12--13--14--15
+        |   |   |   |   |
+        16--17--18--19--20
+        |   |   |   |   |
+        21--22--23--24--25
+
+        1-2,6
+        2-1,7,3
+        3-2,8,4
+        4-3,9,5
+        5-4,10
+        6-1,7,11
+        7-2,6,8,12
+        8-3,7,9,13
+        9-10,14,8,4
+        10-9,5,15
+        11-6,12,16
+        12-11,7,13,17
+        13-18,14,8,12
+        14-9,13,15,19
+        15-10,14,20
+        16-11,17,21
+        17-12,16,18,22
+        18-13,17,19,23
+        19-14,18,20,24
+        20-15,19,25
+        21-16,22
+        22-21,17,23
+        23-22,18,24
+        24-23,19,25
+        25-24,20
+
+
+
+     */
+
+    // for each orientation:
+    // AB  AC  AD  AB  AC  AD
+    // CD  BD  CB  DC  DB  BC
+    //
+    // BA  BC  BD  BA  BC  BD
+    // CD  AD  CA  DC  DA  AC
+
   }
 
   private Map<String, Set<String>> buildWireMap(List<String> in) {
