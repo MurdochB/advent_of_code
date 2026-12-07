@@ -3,6 +3,8 @@ package challenge._2026;
 import base.Solution;
 import base.utils.Coord;
 import base.utils.Direction;
+import base.utils.LongCoord;
+import base.utils.LongDirection;
 import base.utils.SplitPair;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -32,10 +34,10 @@ public class D07 extends Solution {
     log.info("# Part 1 #");
     this.lore();
 
-    Map<String, Coord> namedCoords = new HashMap<>();
+    Map<String, LongCoord> namedCoords = new HashMap<>();
     while (!namedCoords.containsKey("SHOVEL")) {
       for (String line : lines) {
-        Optional<SplitPair<String, Coord>> parse = parse(namedCoords, line);
+        Optional<SplitPair<String, LongCoord>> parse = parse(namedCoords, line);
         parse.ifPresent(p -> namedCoords.putIfAbsent(p.getLeft(), p.getRight()));
       }
     }
@@ -45,48 +47,91 @@ public class D07 extends Solution {
   public void partTwo() {
     log.info("# Part 2 #");
 
-    Map<String, Coord> namedCoords = new HashMap<>();
+    Map<String, LongCoord> namedCoords = new HashMap<>();
     while (!namedCoords.containsKey("X")) {
-      log.info(namedCoords.size());
+      List<String> cantProcess = new ArrayList<>();
       for (String line : lines) {
-        Optional<SplitPair<String, Coord>> parse = parse(namedCoords, line);
+        Optional<SplitPair<String, LongCoord>> parse = parse(namedCoords, line);
         parse.ifPresent(p -> namedCoords.putIfAbsent(p.getLeft(), p.getRight()));
+        if (parse.isEmpty()) {
+          cantProcess.add(line);
+        }
       }
+      log.info(namedCoords.size());
     }
     log.info(namedCoords.get("X"));
   }
 
-  private Optional<SplitPair<String, Coord>> parse(Map<String, Coord> known, String line) {
+  private Optional<SplitPair<String, LongCoord>> parse(Map<String, LongCoord> known, String line) {
     if (line.contains(" is at ")) {
-      String[] split = line.split(" is at ");
-      String[] split1 = split[1].split(",");
-      Coord c = new Coord(Integer.parseInt(split1[0]), Integer.parseInt(split1[1]));
-      return Optional.of(new SplitPair<>(split[0], c));
+      return handleIsAt(line);
     } else if (line.contains(" from ")) {
-      String[] split = line.split(" is ");
-      String[] split1 = split[1].split(" from ");
-      String[] split2 = split1[0].split(",");
-      Coord relativeCoord = known.get(split1[1]);
-      if (relativeCoord == null) {
-        return Optional.empty();
-      }
-      Direction dir = new Direction(Integer.parseInt(split2[0]), Integer.parseInt(split2[1]));
-      Coord c = relativeCoord.relative(dir);
-      return Optional.of(new SplitPair<>(split[0], c));
+      return handleFrom(known, line);
     } else if (line.contains(" is between ")) {
-      String[] split = line.split(" is between ");
-      String[] split1 = split[1].split(" and ");
-      Coord c1 = known.get(split1[0]);
-      Coord c2 = known.get(split1[1]);
-      if (c1 == null) {
-        return Optional.empty();
-      }
-      if (c2 == null) {
-        return Optional.empty();
-      }
-      return Optional.of(new SplitPair<>(split[0], c1.between(c2)));
+      return handleBetween(known, line);
     }
     return Optional.empty();
+  }
+
+  private Optional<SplitPair<String, LongCoord>> handleIsAt(String in){
+    // A is at 10,15
+    String[] split = in.split(" is at ");
+    String[] split1 = split[1].split(",");
+    LongCoord c = new LongCoord(Long.parseLong(split1[0]), Long.parseLong(split1[1]));
+    return Optional.of(new SplitPair<>(split[0], c));
+  }
+
+  private Optional<SplitPair<String, LongCoord>> handleFrom(Map<String, LongCoord> known, String in){
+    // A is -1,-1 from B
+    String[] split = in.split(" is ");
+    String[] split1 = split[1].split(" from ");
+    String[] split2 = split1[0].split(",");
+
+    LongCoord c0 = known.get(split[0]);
+    LongCoord c1 = known.get(split1[1]);
+    if (c1 == null && c0 != null) {
+      LongDirection dir = new LongDirection(Long.parseLong(split2[0]), Long.parseLong(split2[1]));
+      LongCoord newC = c0.relative(flipDir(dir));
+      return Optional.of(new SplitPair<>(split1[1], newC));
+    }
+    if (c1 != null && c0 == null) {
+      LongDirection dir = new LongDirection(Long.parseLong(split2[0]), Long.parseLong(split2[1]));
+      LongCoord c = c1.relative(dir);
+      return Optional.of(new SplitPair<>(split[0], c));
+    }
+    return Optional.empty();
+  }
+
+  private Optional<SplitPair<String, LongCoord>> handleBetween(Map<String, LongCoord> known, String in){
+    // A is between B and C
+    String[] split = in.split(" is between ");
+    String[] split1 = split[1].split(" and ");
+    LongCoord c0 = known.get(split[0]);
+    LongCoord c1 = known.get(split1[0]);
+    LongCoord c2 = known.get(split1[1]);
+    if (c0 != null) {
+      if (c1 != null && c2 == null) {
+        LongDirection dir = c1.distance(c0);
+        return Optional.of(new SplitPair<>(split1[1], c0.relative(dir)));
+      }
+      if (c1 == null && c2 != null) {
+        LongDirection dir = c2.distance(c0);
+        return Optional.of(new SplitPair<>(split1[0], c0.relative(dir)));
+      }
+    }
+    if (c1 == null) {
+      return Optional.empty();
+    }
+    if (c2 == null) {
+      return Optional.empty();
+    }
+    return Optional.of(new SplitPair<>(split[0], c1.between(c2)));
+  }
+
+  public LongDirection flipDir(LongDirection dir) {
+    long c = dir.dC();
+    long r = dir.dR();
+    return new LongDirection(-c, -r);
   }
 
   public void lore() {
