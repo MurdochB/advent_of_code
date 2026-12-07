@@ -15,6 +15,12 @@ public class Direction extends Coord {
   public static final Direction[] CARDINAL_DIRECTIONS = {N, E, S, W};
   public static final Direction[] ORDINAL_DIRECTIONS = {NE, SE, SW, NW};
 
+  public static Direction halve(Direction dir) {
+    int row = dir.dR();
+    int col = dir.dC();
+    return new Direction(row / 2, col / 2);
+  }
+
   public static Direction normalise(Direction dir) {
     // ignore the magnitude of a direction
     int row = dir.dR();
