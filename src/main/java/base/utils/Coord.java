@@ -26,6 +26,10 @@ public class Coord extends Pair<Integer> {
     return relative(d, 1);
   }
 
+  public Coord between(Coord other) {
+    return relative(Direction.halve(distance(other)));
+  }
+
   public void setR(int r) {
     setLeft(r);
   }
