@@ -12,7 +12,6 @@ import com.microsoft.z3.RealExpr;
 import com.microsoft.z3.Solver;
 import com.microsoft.z3.Status;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -119,10 +118,10 @@ public class D07 extends Solution {
   public void partTwo() {
     log.info("# Part 2 #");
 
-    solve(lines);
+    z3Solve();
   }
 
-  private void solve(List<String> in) {
+  private void z3Solve() {
     try (Context ctx = new Context()) {
       Solver solver = ctx.mkSolver();
       Map<String, Pair<RealExpr>> knownExpr = new HashMap<>();
@@ -131,36 +130,31 @@ public class D07 extends Solution {
       Function<String, Pair<RealExpr>> getExpr = name -> knownExpr.computeIfAbsent(name,
           s -> new Pair<>(ctx.mkRealConst(s + "_x"), ctx.mkRealConst(s + "_y")));
 
-      for (String line : in) {
+      for (String line : lines) {
         String[] split = line.split(" ");
         String id = split[0];
         Pair<RealExpr> exprs = getExpr.apply(id);
 
         if (line.contains(" is at ")) {
           // A is at 123,456
-          String[] splitter = line.split(" is at ");
-          LongCoord c = coordFromString(splitter[1]);
+          LongCoord c = coordFromString(split[3]);
           solver.add(ctx.mkEq(exprs.getLeft(), ctx.mkReal(c.c())));
           solver.add(ctx.mkEq(exprs.getRight(), ctx.mkReal(c.r())));
 
         } else if (line.contains(" from ")) {
           // A is -1,-1 from B
-          String[] splitter = line.split(" is ");
-          String[] splitter1 = splitter[1].split(" from ");
-
-          LongCoord c = coordFromString(splitter1[0]);
-          String otherId = splitter1[1];
+          LongCoord rel = coordFromString(split[2]);
+          String otherId = split[4];
           Pair<RealExpr> otherExprs = getExpr.apply(otherId);
 
-          solver.add(ctx.mkEq(exprs.getLeft(), ctx.mkAdd(otherExprs.getLeft(), ctx.mkReal(c.c()))));
           solver.add(
-              ctx.mkEq(exprs.getRight(), ctx.mkAdd(otherExprs.getRight(), ctx.mkReal(c.r()))));
+              ctx.mkEq(exprs.getLeft(), ctx.mkAdd(otherExprs.getLeft(), ctx.mkReal(rel.c()))));
+          solver.add(
+              ctx.mkEq(exprs.getRight(), ctx.mkAdd(otherExprs.getRight(), ctx.mkReal(rel.r()))));
         } else if (line.contains(" is between ")) {
           // SHOVEL is between F and C
-          String[] splitter = line.split(" is between ");
-          String[] splitter1 = splitter[1].split(" and ");
-          String first = splitter1[0];
-          String second = splitter1[1];
+          String first = split[3];
+          String second = split[5];
           final Pair<RealExpr> oneExpr = getExpr.apply(first);
           final Pair<RealExpr> twoExpr = getExpr.apply(second);
 
@@ -169,9 +163,7 @@ public class D07 extends Solution {
           solver.add(ctx.mkEq(ctx.mkMul(exprs.getRight(), two),
               ctx.mkAdd(oneExpr.getRight(), twoExpr.getRight())));
         }
-
       }
-
       Status status = solver.check();
       if (status != Status.SATISFIABLE) {
         throw new IllegalArgumentException();
@@ -181,17 +173,15 @@ public class D07 extends Solution {
       Pair<RealExpr> shovel = knownExpr.get("SHOVEL");
       Pair<RealExpr> x = knownExpr.get("X");
 
-      final var shovelX = model.eval(shovel.getLeft(), true);
-      final var shovelY = model.eval(shovel.getRight(), true);
-      LongCoord shovelCoord = new LongCoord(Long.parseLong(shovelX.toString()),
-          Long.parseLong(shovelY.toString()));
+      long shovelX = Long.parseLong(model.eval(shovel.getLeft(), true).toString());
+      long shovelY = Long.parseLong(model.eval(shovel.getRight(), true).toString());
+      LongCoord shovelCoord = new LongCoord(shovelY, shovelX);
       log.info("SHOVEL: " + shovelCoord);
 
-      final var xX = model.eval(x.getLeft(), true);
-      final var xY = model.eval(x.getRight(), true);
-      LongCoord xCoord = new LongCoord(Long.parseLong(xX.toString()),
-          Long.parseLong(xY.toString()));
-      log.info("X: " + xCoord);
+      long bigXx = Long.parseLong(model.eval(x.getLeft(), true).toString());
+      long bigXY = Long.parseLong(model.eval(x.getRight(), true).toString());
+      LongCoord xCoord = new LongCoord(bigXY, bigXx);
+      log.info("Big X: " + xCoord);
     }
   }
 
