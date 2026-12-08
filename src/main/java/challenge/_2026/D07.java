@@ -62,28 +62,24 @@ public class D07 extends Solution {
 
   private Optional<SplitPair<String, LongCoord>> handleIsAt(String in) {
     // A is at 10,15
-    String[] split = in.split(" is at ");
-    String[] split1 = split[1].split(",");
-    LongCoord c = new LongCoord(Long.parseLong(split1[0]), Long.parseLong(split1[1]));
-    return Optional.of(new SplitPair<>(split[0], c));
+    String[] split = in.split(" ");
+    return Optional.of(new SplitPair<>(split[0], coordFromString(split[3])));
   }
 
   private Optional<SplitPair<String, LongCoord>> handleFrom(Map<String, LongCoord> known,
       String in) {
     // A is -1,-1 from B
-    String[] split = in.split(" is ");
-    String[] split1 = split[1].split(" from ");
-    String[] split2 = split1[0].split(",");
+    String[] split = in.split(" ");
 
     LongCoord c0 = known.get(split[0]);
-    LongCoord c1 = known.get(split1[1]);
+    LongCoord c1 = known.get(split[4]);
     if (c1 == null && c0 != null) {
-      LongDirection dir = new LongDirection(Long.parseLong(split2[0]), Long.parseLong(split2[1]));
+      LongDirection dir = directionFromString(split[2]);
       LongCoord newC = c0.relative(flipDir(dir));
-      return Optional.of(new SplitPair<>(split1[1], newC));
+      return Optional.of(new SplitPair<>(split[4], newC));
     }
     if (c1 != null && c0 == null) {
-      LongDirection dir = new LongDirection(Long.parseLong(split2[0]), Long.parseLong(split2[1]));
+      LongDirection dir = directionFromString(split[2]);
       LongCoord c = c1.relative(dir);
       return Optional.of(new SplitPair<>(split[0], c));
     }
@@ -93,25 +89,22 @@ public class D07 extends Solution {
   private Optional<SplitPair<String, LongCoord>> handleBetween(Map<String, LongCoord> known,
       String in) {
     // A is between B and C
-    String[] split = in.split(" is between ");
-    String[] split1 = split[1].split(" and ");
+    String[] split = in.split(" ");
+
     LongCoord c0 = known.get(split[0]);
-    LongCoord c1 = known.get(split1[0]);
-    LongCoord c2 = known.get(split1[1]);
+    LongCoord c1 = known.get(split[3]);
+    LongCoord c2 = known.get(split[5]);
     if (c0 != null) {
       if (c1 != null && c2 == null) {
         LongDirection dir = c1.distance(c0);
-        return Optional.of(new SplitPair<>(split1[1], c0.relative(dir)));
+        return Optional.of(new SplitPair<>(split[5], c0.relative(dir)));
       }
       if (c1 == null && c2 != null) {
         LongDirection dir = c2.distance(c0);
-        return Optional.of(new SplitPair<>(split1[0], c0.relative(dir)));
+        return Optional.of(new SplitPair<>(split[3], c0.relative(dir)));
       }
     }
-    if (c1 == null) {
-      return Optional.empty();
-    }
-    if (c2 == null) {
+    if ((c1 == null) || (c2 == null)) {
       return Optional.empty();
     }
     return Optional.of(new SplitPair<>(split[0], c1.between(c2)));
@@ -206,6 +199,12 @@ public class D07 extends Solution {
     // string in the form: 123,456
     String[] split = in.split(",");
     return new LongCoord(Long.parseLong(split[0]), Long.parseLong(split[1]));
+  }
+
+  private LongDirection directionFromString(String in) {
+    // string in the form: 123,456
+    String[] split = in.split(",");
+    return new LongDirection(Long.parseLong(split[0]), Long.parseLong(split[1]));
   }
 
   public void lore() {
