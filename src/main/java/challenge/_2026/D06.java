@@ -46,9 +46,7 @@ public class D06 extends Solution {
         entry.getValue().removeAll(toRemove);
       }
     }
-    for (String finalWire : wires.keySet()) {
-      log.info(finalWire);
-    }
+    wires.forEach(log::info);
 
   }
 
