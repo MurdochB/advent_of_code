@@ -23,22 +23,23 @@ public class D08 extends Solution {
   public void partOne() {
     log.info("# Part 1 #");
     this.lore();
-    String seed = lines.getFirst().split("Seed: ")[1];
-    int start = Integer.parseInt(lines.get(1).split("Password start: ")[1]);
-    int length = Integer.parseInt(lines.get(2).split("Password length: ")[1]);
 
-    String pass = seed;
+    PassDetails details = parseInput();
+
+    String pass = details.seed;
     int step = 1;
-    while (pass.length() <= start + length) {
+    while (pass.length() <= details.start + details.length) {
       log.info(pass);
       pass = expand(pass, step);
       step++;
     }
-    log.info(pass.substring(start - 1, (start - 1 + length)));
+    log.info(pass.substring(details.start - 1, (details.start - 1 + details.length)));
   }
 
   public void partTwo() {
     log.info("# Part 2 #");
+    
+    PassDetails details = parseInput();
 
   }
 
@@ -47,6 +48,17 @@ public class D08 extends Solution {
     StringBuilder sb = new StringBuilder();
     sb.append(sub).reverse();
     return pass + sb;
+  }
+
+  private PassDetails parseInput() {
+    String seed = lines.getFirst().split("Seed: ")[1];
+    int start = Integer.parseInt(lines.get(1).split("Password start: ")[1]);
+    int length = Integer.parseInt(lines.get(2).split("Password length: ")[1]);
+    return new PassDetails(seed, start, length);
+  }
+
+  private record PassDetails(String seed, int start, int length) {
+
   }
 
   public void lore() {
