@@ -49,12 +49,13 @@ public class D08 extends Solution {
     long revisedStart = details.start + 100000000000000L;
     StringBuilder pass = new StringBuilder();
     for (long i = revisedStart; i < revisedStart + details.length; i++) {
-      pass.append(letterAtPos(i));
+      pass.append(letterAtPos(i, details.seed));
     }
     log.info(pass);
   }
 
-  private String letterAtPos(long pos) {
+  private String letterAtPos(double pos, String seed) {
+    log.info("looking at : " + pos);
     // pos 1 -> 8 are the initial seed
     // pos 9            is copied from pos 1
     // pos 10,11        is copied from pos 3,2
@@ -62,19 +63,14 @@ public class D08 extends Solution {
     // pos 15,16,17,18  is copied from pos 7,6,5,4
     // etc...
     // Builds to be triangular numbers,
-    log.info("1 " + reverseTriangle(1));
-    log.info("2 " + reverseTriangle(2));
-    log.info("3 " + reverseTriangle(3));
-    log.info("4 " + reverseTriangle(4));
-    log.info("5 " + reverseTriangle(5));
-    log.info("6 " + reverseTriangle(6));
-    log.info("7 " + reverseTriangle(7));
-    log.info("8 " + reverseTriangle(8));
-    log.info("9 " + reverseTriangle(9));
-    log.info("10 " + reverseTriangle(10));
-    log.info("11 " + reverseTriangle(11));
-
-    return String.valueOf(pos);
+    if (pos <= seed.length()) {
+      return seed.substring((int) pos - 1, (int) pos);
+    }
+    double newPos = pos - seed.length();
+    double pivot = reverseTriangle(newPos);
+    double offset = ((pivot * (pivot + 1)) / 2) - newPos;
+    double target = pivot + offset;
+    return letterAtPos(target, seed);
   }
 
   private double reverseTriangle(double n) {
