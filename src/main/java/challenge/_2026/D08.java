@@ -55,14 +55,6 @@ public class D08 extends Solution {
   }
 
   private String letterAtPos(double pos, String seed) {
-    log.info("looking at : " + pos);
-    // pos 1 -> 8 are the initial seed
-    // pos 9            is copied from pos 1
-    // pos 10,11        is copied from pos 3,2
-    // pos 12,13,14     is copied from pos 5,4,3
-    // pos 15,16,17,18  is copied from pos 7,6,5,4
-    // etc...
-    // Builds to be triangular numbers,
     if (pos <= seed.length()) {
       return seed.substring((int) pos - 1, (int) pos);
     }
