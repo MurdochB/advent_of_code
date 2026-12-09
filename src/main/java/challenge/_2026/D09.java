@@ -8,7 +8,6 @@ import static base.utils.FileUtil.inputToGrid;
 
 import base.Solution;
 import base.utils.Coord;
-import base.utils.Direction;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -45,10 +44,10 @@ public class D09 extends Solution {
         if (entry.getValue().equals(".")) {
           Coord thisCoord = entry.getKey();
 
-          boolean n = isCoordBlocked(grid, thisCoord.relative(N), S);
-          boolean e = isCoordBlocked(grid, thisCoord.relative(E), W);
-          boolean s = isCoordBlocked(grid, thisCoord.relative(S), N);
-          boolean w = isCoordBlocked(grid, thisCoord.relative(W), E);
+          String n = getCoordVal(grid, thisCoord.relative(N));
+          String e = getCoordVal(grid, thisCoord.relative(E));
+          String s = getCoordVal(grid, thisCoord.relative(S));
+          String w = getCoordVal(grid, thisCoord.relative(W));
 
           String newState = updatedState(n, e, s, w);
           if (!newState.equals(".")) {
@@ -66,25 +65,7 @@ public class D09 extends Solution {
     log.info(costOfPrinting(grid));
   }
 
-  private String updatedState(boolean n, boolean e, boolean s, boolean w) {
-    if (e && w && !n && !s) {
-      return "|";
-    }
-    if (n && s && !e && !w) {
-      return "-";
-    }
-    if (n && w && !e && !s) {
-      return "F";
-    }
-    if (n && e && !w && !s) {
-      return "7";
-    }
-    if (w & s & !n & !e) {
-      return "L";
-    }
-    if (e && s & !n & !w) {
-      return "J";
-    }
+  private String updatedState(String n, String e, String s, String w) {
     return ".";
   }
 
@@ -126,31 +107,25 @@ public class D09 extends Solution {
     return gridMap;
   }
 
-  private boolean isCoordBlocked(String[][] grid, Coord coord, Direction approach) {
+  private String getCoordVal(String[][] grid, Coord coord) {
     if (isCoordInGrid(grid, coord)) {
-      String thisCoord = grid[coord.r()][coord.c()];
-      if (thisCoord.equals(".")) {
-        return true;
-      }
-      if (approach.equals(N)) {
-        return !(thisCoord.equals("|") || thisCoord.equals("L") || thisCoord.equals("J"));
-      }
-      if (approach.equals(S)) {
-        return !(thisCoord.equals("|") || thisCoord.equals("F") || thisCoord.equals("7"));
-      }
-      if (approach.equals(E)) {
-        return !(thisCoord.equals("-") || thisCoord.equals("7") || thisCoord.equals("J"));
-      }
-      if (approach.equals(W)) {
-        return !(thisCoord.equals("-") || thisCoord.equals("F") || thisCoord.equals("L"));
-      }
+      return grid[coord.r()][coord.c()];
     }
-    return true;
+    return "#";
   }
 
   private boolean isCoordInGrid(String[][] grid, Coord coord) {
     return !(coord.r() < 0 || coord.r() >= grid.length ||
         coord.c() < 0 || coord.c() >= grid.length);
+  }
+
+  private boolean isWall(String... wall) {
+    for (String s : wall) {
+      if (!s.equals("#")) {
+        return false;
+      }
+    }
+    return true;
   }
 
   public void lore() {
