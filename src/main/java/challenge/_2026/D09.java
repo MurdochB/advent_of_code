@@ -1,5 +1,6 @@
 package challenge._2026;
 
+import static base.utils.Direction.CARDINAL_DIRECTIONS;
 import static base.utils.Direction.E;
 import static base.utils.Direction.N;
 import static base.utils.Direction.S;
@@ -8,7 +9,10 @@ import static base.utils.FileUtil.inputToGrid;
 
 import base.Solution;
 import base.utils.Coord;
+import base.utils.Direction;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import org.apache.logging.log4j.LogManager;
@@ -37,6 +41,7 @@ public class D09 extends Solution {
     String[][] grid = inputToGrid(lines);
     Map<Coord, String> board = mapAllCoords(grid);
 
+    printGrid(grid);
     Map<Coord, String> updates;
     do {
       updates = new HashMap<>();
@@ -49,8 +54,14 @@ public class D09 extends Solution {
           String s = getCoordVal(grid, thisCoord.relative(S));
           String w = getCoordVal(grid, thisCoord.relative(W));
 
+          n = allowedDirections(n).contains(N) ? n : "#";
+          e = allowedDirections(e).contains(E) ? e : "#";
+          s = allowedDirections(s).contains(S) ? s : "#";
+          w = allowedDirections(w).contains(W) ? w : "#";
+
           String newState = updatedState(n, e, s, w);
           if (!newState.equals(".")) {
+            log.info("updating: " + entry.getKey() + " to: " + newState);
             updates.put(thisCoord, newState);
           }
         }
@@ -60,12 +71,35 @@ public class D09 extends Solution {
       for (Entry<Coord, String> update : updates.entrySet()) {
         grid[update.getKey().r()][update.getKey().c()] = update.getValue();
       }
+      printGrid(grid);
     } while (!updates.isEmpty());
 
     log.info(costOfPrinting(grid));
   }
 
   private String updatedState(String n, String e, String s, String w) {
+    // if more than 2 are walls - can't do it
+    if (countWalls(n, e, s, w) > 2) {
+      return ".";
+    }
+    if (isAWall(n) && isAWall(e) && !isAWall(s) && !isAWall(w)) {
+      return "7";
+    }
+    if (isAWall(n) && !isAWall(e) && !isAWall(s) && isAWall(w)) {
+      return "F";
+    }
+    if (!isAWall(n) && isAWall(e) && isAWall(s) && !isAWall(w)) {
+      return "J";
+    }
+    if (!isAWall(n) && !isAWall(e) && isAWall(s) && isAWall(w)) {
+      return "L";
+    }
+    if (!isAWall(n) && !isAWall(s) && isAWall(e) && isAWall(w)){
+      return "|";
+    }
+    if (isAWall(n) && isAWall(s) && !isAWall(e) && !isAWall(w)){
+      return "-";
+    }
     return ".";
   }
 
@@ -119,13 +153,43 @@ public class D09 extends Solution {
         coord.c() < 0 || coord.c() >= grid.length);
   }
 
-  private boolean isWall(String... wall) {
+  private List<Direction> allowedDirections(String shape) {
+    // given a wire shape, what directions can connect
+    List<Direction> dirs = new ArrayList<>();
+    switch (shape) {
+      case "." -> dirs.addAll(List.of(CARDINAL_DIRECTIONS));
+      case "|" -> dirs.addAll(List.of(N, S));
+      case "-" -> dirs.addAll(List.of(E, W));
+      case "F" -> dirs.addAll(List.of(S, E));
+      case "7" -> dirs.addAll(List.of(S, W));
+      case "J" -> dirs.addAll(List.of(N, W));
+      case "L" -> dirs.addAll(List.of(N, E));
+    }
+    return dirs;
+  }
+
+  private int countWalls(String... wall) {
+    int count = 0;
     for (String s : wall) {
-      if (!s.equals("#")) {
-        return false;
+      if (!isAWall(s)) {
+        count++;
       }
     }
-    return true;
+    return count;
+  }
+
+  private boolean isAWall(String in) {
+    return in.equals("#");
+  }
+
+  private void printGrid(String[][] grid) {
+    for (int r = 0; r < grid.length; r++) {
+      StringBuilder sb = new StringBuilder();
+      for (String s : grid[r]) {
+        sb.append(s);
+      }
+      log.info(sb.toString());
+    }
   }
 
   public void lore() {
